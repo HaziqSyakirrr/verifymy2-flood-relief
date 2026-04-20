@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Documents - VerifyMY</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand-wrap">
+                <h2>VerifyMY Public Services</h2>
+                <p>Citizen Submission Portal</p>
+            </div>
+            <div class="gov-badge">Secure Upload Workspace</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <span class="page-tag">Citizen Upload Portal</span>
+            <h1>Upload Required Documents</h1>
+            <p class="subtitle">
+                Please fill in your information and upload the required files for the readiness pre-check.
+            </p>
+
+            <div class="meta-strip">
+                <div class="meta-item">Service Type: Flood Relief Assistance</div>
+                <div class="meta-item">Portal Reference: VRMY-FR-2026</div>
+                <div class="meta-item">Submission Mode: Citizen Pre-Check</div>
+            </div>
+
+            <div class="notice-box">
+                This portal performs a pre-submission readiness check. Final approval remains subject to officer review and formal verification.
+            </div>
+
+            <form id="uploadForm">
+                <div class="form-grid">
+                    <div class="form-full">
+                        <label for="applicantName">Applicant Name</label>
+                        <input type="text" id="applicantName" name="applicantName" placeholder="Enter your full name" maxlength="80" required>
+                        <small class="field-help">Required. Use the applicant's full name as it appears on the supporting documents.</small>
+                    </div>
+                </div>
+
+                <div id="formMessage" class="form-message" hidden></div>
+
+                <div class="upload-grid">
+                    <div class="upload-card">
+                        <label for="icFile">Identity Card (IC)</label>
+                        <input type="file" id="icFile" accept=".jpg,.jpeg,.png,.pdf">
+                        <small class="field-help">Required. Upload a clear image or PDF of the applicant's identity document.</small>
+                        <span class="file-feedback" id="icFileFeedback">No file selected.</span>
+                    </div>
+
+                    <div class="upload-card">
+                        <label for="addressFile">Proof of Address</label>
+                        <input type="file" id="addressFile" accept=".jpg,.jpeg,.png,.pdf">
+                        <small class="field-help">Required. Utility bill, tenancy proof, or address confirmation document.</small>
+                        <span class="file-feedback" id="addressFileFeedback">No file selected.</span>
+                    </div>
+
+                    <div class="upload-card">
+                        <label for="damageFile">House Damage Photo</label>
+                        <input type="file" id="damageFile" accept=".jpg,.jpeg,.png,.pdf">
+                        <small class="field-help">Required. Provide visible flood-related property damage evidence.</small>
+                        <span class="file-feedback" id="damageFileFeedback">No file selected.</span>
+                    </div>
+
+                    <div class="upload-card">
+                        <label for="supportFile">Supporting Statement / Report</label>
+                        <input type="file" id="supportFile" accept=".jpg,.jpeg,.png,.pdf">
+                        <small class="field-help">Required. Supporting explanation, incident note, or local authority reference.</small>
+                        <span class="file-feedback" id="supportFileFeedback">No file selected.</span>
+                    </div>
+                </div>
+
+                <div class="section-space">
+                    <button type="submit" class="btn" id="runCheckBtn">Run AI Check</button>
+                </div>
+            </form>
+
+            <p class="footer-note">Accepted formats: JPG, JPEG, PNG, PDF • Maximum recommended file size: 5 MB per file</p>
+        </div>
+    </div>
+
+    <div class="site-footer">
+        VerifyMY Public Services • Demo Prototype for Hackathon Submission
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/upload.js"></script>
+</body>
+</html>
